@@ -1,0 +1,8 @@
+{
+  // Variante de déploiement : les fichiers de dist/ sont embarqués dans le code du Worker.
+  // Produire d'abord : npm run build && node scripts/build-inline-worker.mjs
+  "name": "classy",
+  "main": "dist-worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true
+}

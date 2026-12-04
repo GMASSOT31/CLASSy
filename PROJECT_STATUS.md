@@ -24,6 +24,12 @@ Demande du porteur du projet : une démo cliquable à montrer à la directrice, 
 ### Mise en ligne
 Worker Cloudflare « assets seuls » (`wrangler.jsonc`), plan gratuit. Voir `README.md`.
 
+### Mise en ligne effective
+https://classy.gabriel-massot31.workers.dev (Worker `classy`, variante embarquée `wrangler.inline.jsonc`, déployé depuis l'environnement « Default » qui porte le jeton Cloudflare). Republier : `npm run build && node scripts/build-inline-worker.mjs && npx wrangler deploy --config wrangler.inline.jsonc`.
+
+### Évolutions de la démo
+- Campagnes de réservation sur plusieurs jours, chaque jour avec ses propres plages (ex. midi + soir), raccourci « Mêmes horaires toute la semaine », mercredi limité au matin (`shared/booking/slots.ts`).
+
 ## Suite
 1. Retour de la directrice sur la démo.
 2. Validation des décisions V1 à V7 (`DEVELOPMENT_PLAN.md` §1).

@@ -39,3 +39,25 @@ describe('téléphone', () => {
     expect(normalizePhone('123')).toBeNull();
   });
 });
+
+import { nextSchoolDay, rangesForDay, schoolDayFrom, schoolWeek, slotsForRanges } from '../src/shared/booking/slots';
+describe('plusieurs plages et plusieurs jours', () => {
+  const midiSoir = [{ from: '12:00', to: '12:30' }, { from: '16:30', to: '18:30' }];
+  it('additionne les plages de la journée', () => {
+    expect(slotsForRanges(midiSoir, 15)).toHaveLength(10);
+  });
+  it('ignore les doublons de plages qui se chevauchent', () => {
+    expect(slotsForRanges([{ from: '16:30', to: '17:30' }, { from: '17:00', to: '18:00' }], 15)).toHaveLength(6);
+  });
+  it('donne la semaine du lundi au vendredi', () => {
+    expect(schoolWeek('2026-12-16')).toEqual(['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18']);
+  });
+  it('saute le week-end', () => {
+    expect(nextSchoolDay('2026-12-18')).toBe('2026-12-21');
+    expect(schoolDayFrom('2026-12-19')).toBe('2026-12-21');
+  });
+  it('le mercredi ne garde que le midi', () => {
+    expect(rangesForDay('2026-12-16', midiSoir)).toEqual([{ from: '12:00', to: '12:30' }]);
+    expect(rangesForDay('2026-12-17', midiSoir)).toEqual(midiSoir);
+  });
+});

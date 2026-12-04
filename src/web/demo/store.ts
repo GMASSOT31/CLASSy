@@ -45,7 +45,7 @@ export type State = {
   draft: string;
 };
 
-const KEY = 'classy-demo-v1';
+const KEY = 'classy-demo-v2';
 const uid = () => Math.random().toString(36).slice(2, 10);
 const DAY = 86400000;
 
@@ -70,7 +70,7 @@ function seed(): State {
   const cp = students.filter((s) => s.classe === 'CP').map((s) => s.id);
   return {
     user: null,
-    school: 'École des Tilleuls',
+    school: 'École élémentaire Buffon',
     students,
     messages: [
       { id: uid(), body: m1, to: cp, createdAt: Date.now() - 3 * DAY, runAt: at(2, 17), status: 'scheduled', credits: cp.length },
@@ -110,12 +110,17 @@ if (typeof window !== 'undefined') {
 }
 
 // ——— Texte ———
+/** Nom affiché aux familles (démo : la directrice de l'école pilote). */
+export function teacherLabel(st: State = state): string {
+  const n = st.user?.name ?? '';
+  return /^[ée]milie$/i.test(n) ? 'Mme Forner' : n;
+}
 export const VARIABLES = ["Prénom de l'enfant", "Nom de l'école", "Nom de l'enseignant"] as const;
 export function render(body: string, s: Student | undefined, st: State = state): string {
   return body
     .replaceAll("[Prénom de l'enfant]", s?.first ?? 'Léa')
     .replaceAll("[Nom de l'école]", st.school)
-    .replaceAll("[Nom de l'enseignant]", st.user?.name ?? '');
+    .replaceAll("[Nom de l'enseignant]", teacherLabel(st));
 }
 export function costFor(body: string, ids: string[], st: State = state): number {
   const seen = new Set<string>();
@@ -203,7 +208,7 @@ export const actions = {
 // ——— Lien de réservation (autoporté : fonctionne sur n'importe quel appareil pendant la démo) ———
 export type SharedCampaign = { i: string; t: string; s: string; e: string; d: number; l: string; sl: number[] };
 export function campaignLink(c: Campaign, st: State = state): string {
-  const payload: SharedCampaign = { i: c.id, t: c.title, s: st.school, e: st.user?.name ?? '', d: c.duration, l: c.location, sl: c.slots.map((x) => x / 60000) };
+  const payload: SharedCampaign = { i: c.id, t: c.title, s: st.school, e: teacherLabel(st), d: c.duration, l: c.location, sl: c.slots.map((x) => x / 60000) };
   const b64 = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(payload)))).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
   return `${location.origin}/r#${b64}`;
 }

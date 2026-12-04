@@ -13,7 +13,7 @@ export function Login() {
     e.preventDefault();
     if (!id.trim()) return setError('Indiquez votre identifiant.');
     if (pw.trim().toLowerCase() !== DEMO_PASSWORD) return setError('Ce mot de passe ne correspond pas. Vérifiez-le puis réessayez.');
-    const first = id.trim().split(/[@.\s]/)[0];
+    const first = id.trim().split(/[@.\s_-]/)[0];
     actions.login(cap(first));
   }
   return (

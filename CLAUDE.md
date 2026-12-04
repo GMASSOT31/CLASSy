@@ -7,7 +7,7 @@ Trois priorités, dans cet ordre : **zéro friction**, **élégance visuelle**, 
 ## État du projet
 
 Phase en cours et tâches restantes : `PROJECT_STATUS.md` (le lire en premier ; le créer en phase 1 s'il n'existe pas).
-**Aucun code ne doit être écrit tant que les décisions V1 à V7 de `DEVELOPMENT_PLAN.md` §1 ne sont pas validées.**
+Le dépôt contient pour l'instant une **démo sans serveur** (voir `PROJECT_STATUS.md`). Le développement réel (phase 1) ne commence qu'après validation des décisions V1 à V7 de `DEVELOPMENT_PLAN.md` §1.
 
 ## Quel document lire
 

@@ -28,10 +28,10 @@ Tokens déclarés une seule fois dans `src/web/styles/tokens.css` (`@theme` Tail
 | `--color-primary` | `#526B59` | Bouton principal, liens, icône active |
 | `--color-primary-hover` | `#465C4C` | Survol |
 | `--color-primary-press` | `#3B4E40` | Appui |
-| `--color-text` | `#3E3A36` | Texte principal |
-| `--color-text-soft` | `#736B64` | Texte secondaire, **uniquement sur `bg` et `surface`** |
-| `--color-border` | `#E5DED5` | Séparateurs, contour de carte (décoratif) |
-| `--color-border-strong` | `#8F857C` | Contour des champs et cases (contraste 3:1 requis) |
+| `--color-ink` | `#3E3A36` | Texte principal |
+| `--color-soft` | `#736B64` | Texte secondaire, **uniquement sur `bg` et `surface`** |
+| `--color-line` | `#E5DED5` | Séparateurs, contour de carte (décoratif) |
+| `--color-line-strong` | `#8F857C` | Contour des champs et cases (contraste 3:1 requis) |
 | `--color-danger` | `#A34740` | Erreur, action destructive |
 | `--color-danger-bg` | `#F6E7E4` | Fond de message d'erreur |
 | `--color-warning` | `#8A6A2F` | Avertissement (texte) |
